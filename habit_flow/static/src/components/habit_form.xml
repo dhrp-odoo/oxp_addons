@@ -12,6 +12,7 @@
                             type="text"
                             class="form-control"
                             placeholder="e.g., Meditate"
+							t-ref="this.inputRef"
                             t-att-value="this.draft.name"
                             t-on-input="(ev) => this.draft.name = ev.target.value"/>
                         <div t-if="this.nameError()" class="text-danger small mt-1" t-out="this.nameError()"/>
