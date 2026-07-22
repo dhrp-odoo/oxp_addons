@@ -3,6 +3,7 @@
 
     <t t-name="habit_flow.HabitFlowAction">
         <div class="o_action o_habit_flow">
+            <ControlPanel />
 			<h1>Hello, World!</h1>
         </div>
     </t>
