@@ -1,4 +1,4 @@
-import { Component, useProps, proxy, signal, t } from "@odoo/owl";
+import { Component, useProps, proxy, signal, t, onMounted } from "@odoo/owl";
 
 const ICON_OPTIONS = ["😊", "📖", "🚶", "💧", "🌍", "🧘", "💪", "🎯", "📝"];
 
@@ -18,6 +18,11 @@ export class HabitForm extends Component {
 			tagsText: this.props.habit?.tags?.join(", ") || "",
 		});
 		this.nameError = signal("");
+
+		this.inputRef = signal.ref()
+		onMounted(() => {
+			this.inputRef().focus();
+		})
 	}
 
 	get title() {
