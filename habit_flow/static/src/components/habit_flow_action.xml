@@ -4,7 +4,18 @@
     <t t-name="habit_flow.HabitFlowAction">
         <div class="o_action o_habit_flow">
             <ControlPanel />
-			<h1>Hello, World!</h1>
+			
+			<div class="o_content o_hf_content overflow-auto">
+                <div class="o_hf_workspace">
+                    <main class="o_hf_main">
+                        <HabitForm
+                            t-key="this.store.editingHabitId() || 'create'"
+                            mode="this.store.editingHabitId() ? 'edit' : 'create'"
+                            habit="this.store.editingHabit()"
+                            onSave.bind="this.onSaveHabit"/>
+                    </main>
+                </div>
+            </div>
         </div>
     </t>
 
