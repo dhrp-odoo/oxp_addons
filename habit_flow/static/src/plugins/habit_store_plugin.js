@@ -1,6 +1,6 @@
 import { computed, effect, Plugin, signal } from "@odoo/owl";
 import { browser } from "@web/core/browser/browser";
-import { isDoneToday } from "../utils/habit_calculations";
+import { getHabitProgress, isDoneToday } from "../utils/habit_calculations";
 import { todayISO } from "../utils/date_helpers";
 
 const HABIT_FLOW_LOCAL_STORAGE_KEY = "habit_flow.habits";
@@ -13,6 +13,13 @@ export class HabitStorePlugin extends Plugin {
         const editingId = this.editingHabitId();
         return this.habits().find((habit) => habit.id === editingId);
     });
+
+	habitsWithProgress = computed(() =>
+		this.habits().map((habit) => ({
+			habit,
+			progress: getHabitProgress(habit, todayISO()),
+		})),
+	);
 
     setup() {
         effect(() => {

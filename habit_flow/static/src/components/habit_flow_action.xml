@@ -13,6 +13,18 @@
                             mode="this.store.editingHabitId() ? 'edit' : 'create'"
                             habit="this.store.editingHabit()"
                             onSave.bind="this.onSaveHabit"/>
+
+						<section class="o_hf_habit_list">
+                            <HabitCard
+                                t-foreach="this.store.habitsWithProgress()"
+                                t-as="item"
+                                t-key="item.habit.id"
+                                habit="item.habit"
+                                progress="item.progress"
+                                onToggleToday="(habitId) => this.store.toggleToday(habitId)"
+                                onEdit="(habitId) => this.store.setEditingHabit(habitId)"
+                                onDelete="(habitId) => this.store.deleteHabit(habitId)"/>
+                        </section>
                     </main>
                 </div>
             </div>

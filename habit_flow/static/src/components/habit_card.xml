@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="habit_flow.HabitCard">
+        <article class="o_hf_habit_card">
+            <div class="o_hf_habit_identity">
+                <div class="o_hf_habit_icon" t-out="this.props.habit.icon"/>
+                <div>
+                    <h3 t-out="this.props.habit.name"/>
+                    <div class="o_hf_tags">
+                        <span t-foreach="this.props.habit.tags" t-as="tag" t-key="tag" class="o_hf_tag" t-out="tag"/>
+                    </div>
+                </div>
+            </div>
+
+            <div class="o_hf_metric">
+                <span>Current Streak</span>
+                <strong t-out="this.props.progress.currentStreak"/>
+                <small>days</small>
+            </div>
+            <div class="o_hf_metric">
+                <span>Best Streak</span>
+                <strong class="text-primary" t-out="this.props.progress.bestStreak"/>
+                <small>days</small>
+            </div>
+
+            <div class="o_hf_card_actions">
+                <button
+                    type="button"
+                    t-att-class="{
+                        'btn': true,
+                        'o_hf_done_btn': true,
+                        'is_done': this.props.progress.doneToday,
+                    }"
+                    t-on-click="() => this.props.onToggleToday(this.props.habit.id)"
+                    t-att-title="this.props.progress.doneToday ? 'Undo today completion' : 'Mark done today'">
+                    <i t-att-class="this.props.progress.doneToday ? 'fa fa-check-circle' : 'fa fa-circle-o'"/>
+                    <span t-out="this.props.progress.doneToday ? 'Done Today' : 'Mark Done'"/>
+                </button>
+                <button type="button" class="btn btn-light o_hf_icon_button" t-on-click="() => this.props.onEdit(this.props.habit.id)" title="Edit habit">
+                    <i class="fa fa-pencil"/>
+                </button>
+                <button
+                    type="button"
+                    class="btn btn-light o_hf_icon_button text-danger"
+                    t-on-click="() => this.props.onDelete(this.props.habit.id)"
+                    title="Delete habit">
+                    <i class="fa fa-trash"/>
+                </button>
+            </div>
+        </article>
+    </t>
+
+</templates>

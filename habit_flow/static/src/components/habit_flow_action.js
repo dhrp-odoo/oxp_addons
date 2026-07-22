@@ -4,10 +4,11 @@ import { ControlPanel } from "@web/search/control_panel/control_panel";
 import { standardActionServiceProps } from "@web/webclient/actions/action_service";
 import { HabitStorePlugin } from "../plugins/habit_store_plugin";
 import { HabitForm } from "./habit_form";
+import { HabitCard } from "./habit_card";
 
 export class HabitFlowAction extends Component {
 	static template = "habit_flow.HabitFlowAction";
-	static components = { ControlPanel, HabitForm };
+	static components = { ControlPanel, HabitForm, HabitCard };
 	static props = { ...standardActionServiceProps };
 
 	setup() {
