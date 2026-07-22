@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="habit_flow.HabitFlowAction">
+        <div class="o_action o_habit_flow">
+			<h1>Hello, World!</h1>
+        </div>
+    </t>
+
+</templates>
