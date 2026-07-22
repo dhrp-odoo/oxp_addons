@@ -21,6 +21,15 @@ export class HabitStorePlugin extends Plugin {
 		})),
 	);
 
+	todayProgress = computed(() => {
+		const habits = this.habits();
+		const today = todayISO();
+		return {
+			completed: habits.filter((habit) => isDoneToday(habit, today)).length,
+			total: habits.length,
+		};
+	});
+
     setup() {
         effect(() => {
             browser.localStorage.setItem(

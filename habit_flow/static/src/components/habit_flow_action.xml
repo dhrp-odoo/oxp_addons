@@ -3,7 +3,17 @@
 
     <t t-name="habit_flow.HabitFlowAction">
         <div class="o_action o_habit_flow">
-            <ControlPanel />
+            <ControlPanel>
+				<t t-set-slot="control-panel-navigation-additional">
+                    <span class="badge rounded-pill border fw-semibold fs-6">
+                        <i class="oi text-success me-1" data-icon="check"/>
+                        <span class="me-1">Today</span>
+						<t t-out="this.store.todayProgress().completed"/>
+						/
+						<t t-out="this.store.todayProgress().total"/>
+                    </span>
+                </t>
+			</ControlPanel>
 			
 			<div class="o_content o_hf_content overflow-auto">
                 <div class="o_hf_workspace">
