@@ -3,15 +3,25 @@ import { registry } from "@web/core/registry";
 import { ControlPanel } from "@web/search/control_panel/control_panel";
 import { standardActionServiceProps } from "@web/webclient/actions/action_service";
 import { HabitStorePlugin } from "../plugins/habit_store_plugin";
+import { HabitForm } from "./habit_form";
 
 export class HabitFlowAction extends Component {
 	static template = "habit_flow.HabitFlowAction";
-	static components = { ControlPanel };
+	static components = { ControlPanel, HabitForm };
 	props = useProps({ ...standardActionServiceProps });
 
 	setup() {
 		providePlugins([HabitStorePlugin]);
 		this.store = usePlugin(HabitStorePlugin);
+	}
+
+	onSaveHabit(values) {
+		const editingHabitId = this.store.editingHabitId();
+		if (editingHabitId) {
+			this.store.updateHabit(editingHabitId, values);
+		} else {
+			this.store.addHabit(values);
+		}
 	}
 }
 
